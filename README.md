@@ -1,6 +1,6 @@
 # Popup Translate 🚀
 
-<img src="icons/icon128.png" width="128" height="128" alt="Popup Translate Logo">
+<img src="images/header.png" width="128" height="128" alt="Popup Translate Logo">
 
 **Popup Translate** is a sleek, privacy-first translation extension for your browser. Instantly translate selected text or get dictionary definitions for single words without leaving your current page.
 
