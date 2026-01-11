@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    background-color: #f0f2f5;
+    color: #2c3e50;
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: white;
+    border-right: 1px solid #e1e4e8;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.sidebar-header img {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+}
+
+.sidebar-header h2 {
+    font-size: 18px;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: text-bottom;
+}
+
+.nav-btn:hover {
+    background-color: #f0f2f5;
+    color: #2c3e50;
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #2196f3, #9c27b0);
+    /* Match logo vibe */
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.nav-btn.active .nav-icon {
+    /* Ensure icon inherits white color */
+    color: white;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.tab-content {
+    display: none;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+/* History List */
+.history-item {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e1e4e8;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.history-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.h-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #888;
+}
+
+.h-original {
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.h-translation {
+    color: #1976d2;
+    font-size: 15px;
+}
+
+.danger-btn {
+    background-color: #ffeba1;
+    /* Softer warning color */
+    border: none;
+    color: #9c6500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    border: 1px solid #eec04b;
+    display: flex;
+    align-items: center;
+}
+
+.danger-btn:hover {
+    background-color: #ffe082;
+}
+
+/* Settings Form */
+.setting-item {
+    margin-bottom: 24px;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.setting-item select {
+    width: 100%;
+    max-width: 300px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Toggle Switch (reused) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #1976d2;
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empty-state {
+    text-align: center;
+    color: #888;
+    margin-top: 40px;
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.search-input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 200px;
+    transition: all 0.2s;
+}
+
+.date-input {
+    width: auto;
+    font-family: inherit;
+}
+
+.search-input:focus {
+    border-color: #1976d2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.1);
+}
+
+.dark-mode .search-input {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+}
+
+/* About Section */
+.about-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.about-logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+}
+
+.version {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.developer-info {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.icon {
+    width: 14px;
+    height: 14px;
+}
+
+.icon-small {
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    /* Better alignment */
+    margin-right: 6px;
+    color: #1976d2;
+    position: relative;
+    top: -1px;
+    /* 微Adjustment */
+}
+
+.link-btn:hover {
+    background-color: #1565c0;
+}
+
+.link-btn.github {
+    background-color: #333;
+}
+
+.link-btn.github:hover {
+    background-color: #24292e;
+}
+
+.crypto-item {
+    margin-bottom: 15px;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    /* Suggest copyable */
+}
+
+.crypto-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background-color: white;
+    border-color: #e0e0e0;
+}
+
+.crypto-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1976d2;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.crypto-address {
+    font-family: monospace;
+    word-break: break-all;
+    color: #555;
+    user-select: all;
+    /* Make it easy to copy */
+    display: block;
+}
+
+.dark-mode .crypto-item {
+    background-color: #333;
+    border-color: #444;
+}
+
+.dark-mode .crypto-label {
+    color: #ccc;
+}
+
+.dark-mode .crypto-address {
+    color: #aaa;
+}
+
+/* Dark Mode */
+.dark-mode {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.dark-mode .sidebar {
+    background: #252525;
+    border-right-color: #333;
+}
+
+.dark-mode .sidebar-header h2 {
+    color: #fff;
+}
+
+.dark-mode .nav-btn {
+    color: #ffffff;
+}
+
+.dark-mode .nav-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* .dark-mode .nav-btn.active kept consistent with light mode (gradient) */
+
+.dark-mode header h1 {
+    color: #fff;
+}
+
+.dark-mode .card,
+.dark-mode .history-item {
+    background: #252525;
+    border-color: #333;
+    color: #e0e0e0;
+}
+
+.dark-mode .h-original {
+    color: #fff;
+}
+
+.dark-mode .h-translation {
+    color: #64b5f6;
+}
+
+.dark-mode .history-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode select {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+}
+
+.dark-mode .empty-state {
+    color: #777;
+}
+
+.dark-mode .setting-item label {
+    color: #ccc;
+}
+
+li {
+    margin-bottom: 8px;
+}
