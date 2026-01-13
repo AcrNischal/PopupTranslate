@@ -102,6 +102,47 @@ const styles = `
 .at-dark .at-popup-content div[style*="border-top"] {
      border-top-color: #444 !important;
 }
+
+.at-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.at-translation-text {
+  flex: 1;
+}
+
+.at-copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  opacity: 0.7;
+}
+
+.at-copy-btn:hover {
+  background-color: #f0f2f5;
+  color: #1976d2;
+  opacity: 1;
+}
+
+.at-dark .at-copy-btn:hover {
+  background-color: #333;
+  color: #64b5f6;
+}
+
+.at-copy-icon {
+  width: 16px;
+  height: 16px;
+}
 `;
 
 function createPopup() {
@@ -232,7 +273,17 @@ function handleSelection() {
 
                     if (response && response.success) {
                         // Matched font style to be closer to meaning (size 1em, color #333, normal weight)
-                        let content = `<div style="font-size: 1em; color: #333; margin-bottom: 4px;">${response.translation}</div>`;
+                        let content = `
+                            <div class="at-header-row">
+                                <div class="at-translation-text" style="font-size: 1em; color: #333; margin-bottom: 4px;">${response.translation}</div>
+                                <button class="at-copy-btn" title="Copy translation">
+                                    <svg class="at-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        `;
 
                         // Show Definitions (Meanings) - Priority
                         if (response.definitions) {
@@ -250,12 +301,6 @@ function handleSelection() {
 
                         // Show Dictionary (Synonyms) - Secondary
                         if (response.dictionary && !response.definitions) {
-                            // Only show synonyms if no definitions, or maybe show both? 
-                            // User asked for "meaning", definitions are better. Synonyms can be clutter.
-                            // Let's show synonyms briefly if we have space or just stick to definitions if available.
-                            // Let's add them at the bottom if definitions exist, but maybe collapsed?
-                            // For now, let's just show definitions as primary "meaning".
-                            // If definitions missing, show dictionary synonyms.
                             content += `<div style="margin-top: 8px; font-size: 0.9em; color: #555;">`;
                             response.dictionary.forEach(entry => {
                                 content += `<div style="margin-bottom: 4px;"><span style="font-style: italic; color: #7f8c8d;">${entry.pos}</span>: ${entry.terms.slice(0, 3).join(', ')}</div>`;
@@ -269,19 +314,29 @@ function handleSelection() {
                             content += `<div style="margin-top: 8px; border-top: 1px solid #eee; padding-top: 6px;">`;
                             content += `<div style="font-size: 0.85em; color: #999; margin-bottom: 2px;">English:</div>`;
                             content += `<div style="color: #333;">${response.secondaryTranslation}</div>`;
-                            /*
-                            if (response.secondaryDictionary) {
-                                content += `<div style="font-size: 0.85em; color: #666; margin-left: 4px;">`;
-                                response.secondaryDictionary.forEach(entry => {
-                                     content += `<span>${entry.terms.slice(0, 2).join(', ')}</span> `;
-                                });
-                                content += `</div>`;
-                            }
-                            */
                             content += `</div>`;
                         }
 
                         showPopup(x, y, content);
+
+                        // Attach Copy Listener
+                        setTimeout(() => {
+                            const wrapper = shadowRoot.getElementById('at-wrapper');
+                            const copyBtn = wrapper.querySelector('.at-copy-btn');
+                            if (copyBtn) {
+                                copyBtn.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    navigator.clipboard.writeText(response.translation).then(() => {
+                                        // Visual feedback
+                                        copyBtn.style.color = '#27ae60';
+                                        setTimeout(() => {
+                                            copyBtn.style.color = ''; // Reset
+                                        }, 1500);
+                                    });
+                                });
+                            }
+                        }, 0);
+
                     } else {
                         showPopup(x, y, `<span class="at-error">Error: ${response ? response.error : 'Unknown'}</span>`);
                     }
